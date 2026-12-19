@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>ipchicken</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      box-sizing: border-box;
+      min-height: 100svh;
+      margin: 0;
+      padding: 1.25rem;
+      display: grid;
+      place-items: center;
+      background: #f8f3e7;
+      color: #1d3028;
+      font-family: Inter, system-ui, sans-serif;
+    }
+    main {
+      box-sizing: border-box;
+      width: min(100%, 36rem);
+      padding: clamp(1.25rem, 6vw, 3rem);
+      border: 1px solid #d9d2bf;
+      border-radius: 1.25rem;
+      background: #fffdf7;
+      box-shadow: 0 0.5rem 2rem #253b2712;
+    }
+    h1 { margin: 0 0 2rem; font-size: 1.35rem; letter-spacing: -0.04em; }
+    .label { margin: 0; color: inherit; font-size: 1rem; font-weight: 600; }
+    output {
+      display: block;
+      min-height: 2.5rem;
+      margin-top: 0.75rem;
+      overflow-wrap: anywhere;
+      font: 700 clamp(1.25rem, 5vw, 2.4rem) ui-monospace, monospace;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ipchicken</h1>
+    <p class="label" id="ip-label">Your public IP address</p>
+    <output aria-labelledby="ip-label">{{IP_ADDRESS}}</output>
+  </main>
+</body>
+</html>
