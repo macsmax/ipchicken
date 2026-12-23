@@ -48,6 +48,10 @@
     .hint p { margin: 0.75rem 0 0; font-size: 0.9rem; line-height: 1.5; }
     .hint pre { margin-top: 0.5rem; padding: 0.75rem; border-radius: 0.5rem; background: #1d3028; color: #f8f3e7; }
     .hint .note { font-size: 0.8rem; }
+    footer { margin-top: 1.75rem; text-align: center; font-size: 0.9rem; }
+    footer a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; color: inherit; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    footer img { height: 1.5rem; width: auto; }
     @media (prefers-reduced-motion: reduce) { .peck, .spark { animation: none; } }
   </style>
 </head>
@@ -112,6 +116,9 @@ accept: */*
 x-forwarded-for: 203.0.113.7</pre>
       <p class="note">Example address and IP. Use this page's own address in your command.</p>
     </section>
+    <footer>
+      <a href="https://prod4.ai/">Powered by <img src="https://prod4.ai/prod4-ai.svg" alt="prod4" height="24"></a>
+    </footer>
   </main>
   <script>
     const input = document.getElementById('ip');
