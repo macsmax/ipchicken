@@ -15,7 +15,7 @@ curl https://ipchicken.mongardini.it
 curl 'https://ipchicken.mongardini.it/?debug'
 ```
 
-Adding `?debug` also prints the request headers the server received, including any added by proxies. It works in the browser too.
+Adding `?debug` also prints the request headers the server received, including any added by proxies. In the browser, the same headers are under "Show headers", and `?debug` opens that section on load.
 
 ## Deploy on prod4
 

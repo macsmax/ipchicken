@@ -27,25 +27,91 @@
       background: #fffdf7;
       box-shadow: 0 0.5rem 2rem #253b2712;
     }
-    h1 { margin: 0 0 2rem; font-size: 1.35rem; letter-spacing: -0.04em; }
-    .label { margin: 0; color: inherit; font-size: 1rem; font-weight: 600; }
-    output {
-      display: block;
-      min-height: 2.5rem;
-      margin-top: 0.75rem;
-      overflow-wrap: anywhere;
-      font: 700 clamp(1.25rem, 5vw, 2.4rem) ui-monospace, monospace;
-    }
-    h2 { margin: 2rem 0 0.75rem; font-size: 1rem; }
-    pre { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; font: 0.85rem/1.5 ui-monospace, monospace; }
+    header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.75rem; }
+    h1 { margin: 0; font-size: 1.75rem; letter-spacing: -0.04em; }
+    .logo { width: 7rem; flex: none; }
+    .peck { transform-origin: 80px 58px; animation: peck 2.4s ease-in-out infinite; }
+    .spark { animation: spark 2.4s linear infinite; }
+    @keyframes peck { 0%, 45%, 75%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(-14deg); } }
+    @keyframes spark { 0%, 8%, 45%, 53%, 75%, 100% { opacity: 1; } 14%, 38%, 58%, 70% { opacity: 0; } }
+    .label { font-weight: 600; }
+    .ip { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+    .ip input { flex: 1; min-width: 0; padding: 0.5rem; font: 1rem monospace; }
+    .ip button { flex: none; width: 2.75rem; min-height: 2.75rem; display: grid; place-items: center; padding: 0; cursor: pointer; }
+    .tick, .copied .clipboard { display: none; }
+    .copied .tick { display: inline; }
+    #copy-status { min-height: 1.25rem; margin: 0.35rem 0 0.75rem; font-size: 0.85rem; }
+    summary { cursor: pointer; font-weight: 600; }
+    pre { margin: 0.75rem 0 0; overflow-wrap: anywhere; white-space: pre-wrap; font: 0.85rem/1.5 monospace; }
+    @media (prefers-reduced-motion: reduce) { .peck, .spark { animation: none; } }
   </style>
 </head>
 <body>
   <main>
-    <h1>ipchicken</h1>
-    <p class="label" id="ip-label">Your public IP address</p>
-    <output aria-labelledby="ip-label">{{IP_ADDRESS}}</output>
-    {{DEBUG}}
+    <header>
+      <svg class="logo" viewBox="0 0 170 124" role="img" aria-label="A startled chicken pecking at a network cable">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 112C30 104 44 118 70 112S112 104 134 108" stroke="#2f6fb3" stroke-width="7"/>
+          <path d="M4 110.5C30 102.5 44 116.5 70 110.5S112 102.5 134 106.5" stroke="#7fb2e6" stroke-width="1.5"/>
+          <path d="M50 84L46 104M46 104l-9 4M46 104l9 4M66 84L70 104M70 104l-9 4M70 104l9 4" stroke="#e08a1e" stroke-width="4"/>
+        </g>
+        <path d="M132 99h7v18h-7z" fill="#2f6fb3"/>
+        <path d="M139 97h22v22h-22z" fill="#dfe6ea" stroke="#5d6b70" stroke-width="2"/>
+        <path d="M145 97v-5h11v5" fill="#dfe6ea" stroke="#5d6b70" stroke-width="2"/>
+        <path d="M152 102h8M152 106h8M152 110h8M152 114h8" stroke="#d6a419" stroke-width="2"/>
+        <path d="M30 60C10 56 4 40 8 22c7 3 10 7 12 12 0-8 2-14 7-20 7 8 9 18 9 28z" fill="#8a4b22"/>
+        <path d="M20 54C20 36 36 40 54 40c18 0 40-2 40 18 0 20-18 32-38 32S20 78 20 54z" fill="#fff" stroke="#1d3028" stroke-width="3"/>
+        <path d="M36 58c4 14 20 18 34 6-2-6-14-10-34-6z" fill="#efe3c8" stroke="#1d3028" stroke-width="2.5" stroke-linejoin="round"/>
+        <g class="peck">
+          <path d="M95 41c2-10 10-12 13-5 4-7 13-4 12 4 8-1 11 7 5 12z" fill="#d8352a" stroke="#1d3028" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M74 46C84 38 98 36 110 42c14 7 17 22 9 31-7 8-19 8-26 1-5-5-10-3-16 2z" fill="#fff"/>
+          <path d="M74 44C84 38 98 36 110 42c14 7 17 22 9 31-7 8-19 8-26 1" fill="none" stroke="#1d3028" stroke-width="3" stroke-linecap="round"/>
+          <path d="M101 76c-5 4-6 12-1 14 5 1 7-6 6-13z" fill="#d8352a" stroke="#1d3028" stroke-width="2"/>
+          <path d="M107 76l14-7 1 33z" fill="#f5a623" stroke="#1d3028" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="108" cy="57" r="7.5" fill="#fff" stroke="#1d3028" stroke-width="2.5"/>
+          <circle cx="110" cy="60" r="2.8" fill="#1d3028"/>
+        </g>
+        <path class="spark" d="M130 92l8-10M127 88l1-13M134 96l12-5" stroke="#f2b600" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <h1>ipchicken</h1>
+    </header>
+    <label class="label" for="ip">Your public IP address</label>
+    <div class="ip">
+      <input id="ip" type="text" value="{{IP_ADDRESS}}" readonly spellcheck="false" autocomplete="off">
+      <button id="copy" type="button" aria-label="Copy IP address" title="Copy">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g class="clipboard"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></g>
+          <path class="tick" d="M5 13l5 5L20 7"/>
+        </svg>
+      </button>
+    </div>
+    <p id="copy-status" role="status"></p>
+    <details{{HEADERS_OPEN}}>
+      <summary>Show headers</summary>
+      <pre>{{HEADERS}}</pre>
+    </details>
   </main>
+  <script>
+    const input = document.getElementById('ip');
+    const button = document.getElementById('copy');
+    const status = document.getElementById('copy-status');
+    let timer;
+    button.addEventListener('click', async () => {
+      let copied = true;
+      try {
+        await navigator.clipboard.writeText(input.value);
+      } catch {
+        input.select();
+        copied = document.execCommand('copy');
+      }
+      button.classList.toggle('copied', copied);
+      status.textContent = copied ? 'Copied' : 'Press and hold the address to copy it';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        button.classList.remove('copied');
+        status.textContent = '';
+      }, 2000);
+    });
+  </script>
 </body>
 </html>

@@ -43,17 +43,19 @@ function escapeHtml(text) {
   return text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
 }
 
-function plainBody(address, headers) {
-  if (headers === null) return `${address}\n`;
+function plainBody(address, headers, debug) {
+  if (!debug) return `${address}\n`;
   return `IP address: ${address}\n\nRequest headers\n---------------\n${headers}\n`;
 }
 
-function htmlBody(address, headers) {
-  const debug = headers === null
-    ? ''
-    : `<h2>Request headers</h2>\n    <pre>${escapeHtml(headers)}</pre>`;
-  // Function replacements keep "$" sequences in header values literal.
-  return page.replace('{{IP_ADDRESS}}', () => address).replace('{{DEBUG}}', () => debug);
+function htmlBody(address, headers, debug) {
+  const values = {
+    IP_ADDRESS: address,
+    HEADERS: escapeHtml(headers),
+    HEADERS_OPEN: debug ? ' open' : '',
+  };
+  // One pass with a function, so header values are never treated as placeholders or "$" patterns.
+  return page.replace(/{{(\w+)}}/g, (_, name) => values[name]);
 }
 
 const server = createServer((request, response) => {
@@ -69,8 +71,8 @@ const server = createServer((request, response) => {
   }
 
   const plain = wantsPlainText(request);
-  const headers = new URLSearchParams(query).has('debug') ? headerLines(request) : null;
-  const body = (plain ? plainBody : htmlBody)(clientAddress(request), headers);
+  const debug = new URLSearchParams(query).has('debug');
+  const body = (plain ? plainBody : htmlBody)(clientAddress(request), headerLines(request), debug);
 
   response.writeHead(200, {
     'Cache-Control': 'private, no-store',
