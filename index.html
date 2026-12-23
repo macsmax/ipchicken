@@ -43,8 +43,7 @@
     #copy-status { min-height: 1.25rem; margin: 0.35rem 0 0.75rem; font-size: 0.85rem; }
     summary { cursor: pointer; font-weight: 600; }
     pre { margin: 0.75rem 0 0; overflow-wrap: anywhere; white-space: pre-wrap; font: 0.85rem/1.5 monospace; }
-    .hint { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid #d9d2bf; }
-    .hint h2 { margin: 0; font-size: 1rem; }
+    .hint { margin-top: 1.25rem; }
     .hint p { margin: 0.75rem 0 0; font-size: 0.9rem; line-height: 1.5; }
     .hint pre { margin-top: 0.5rem; padding: 0.75rem; border-radius: 0.5rem; background: #1d3028; color: #f8f3e7; }
     .hint .note { font-size: 0.8rem; }
@@ -99,8 +98,8 @@
       <summary>Show headers</summary>
       <pre>{{HEADERS}}</pre>
     </details>
-    <section class="hint">
-      <h2>Prefer the terminal?</h2>
+    <details class="hint">
+      <summary>Prefer to use a terminal to fetch your IP?</summary>
       <p>Use <code>curl</code> to get just your IP address as plain text:</p>
       <pre><b>$ curl https://ipchicken.example.com</b>
 203.0.113.7</pre>
@@ -115,7 +114,7 @@ user-agent: curl/8.5.0
 accept: */*
 x-forwarded-for: 203.0.113.7</pre>
       <p class="note">Example address and IP. Use this page's own address in your command.</p>
-    </section>
+    </details>
     <footer>
       <a href="https://prod4.ai/">Powered by <img src="https://prod4.ai/prod4-ai.svg" alt="prod4" height="24"></a>
     </footer>
