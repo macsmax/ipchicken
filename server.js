@@ -25,9 +25,41 @@ function clientAddress(request) {
   return mapped ? mapped[1] : address;
 }
 
+function wantsPlainText(request) {
+  const agent = request.headers['user-agent'] ?? '';
+  if (/^(curl|wget|httpie|xh)\b/i.test(agent)) return true;
+  return !agent.startsWith('Mozilla/') && !/text\/html/i.test(request.headers.accept ?? '');
+}
+
+function headerLines(request) {
+  const lines = [];
+  for (let i = 0; i < request.rawHeaders.length; i += 2) {
+    lines.push(`${request.rawHeaders[i]}: ${request.rawHeaders[i + 1]}`.replace(/[^\x20-\x7e]/g, '?'));
+  }
+  return lines.join('\n');
+}
+
+function escapeHtml(text) {
+  return text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
+}
+
+function plainBody(address, headers) {
+  if (headers === null) return `${address}\n`;
+  return `IP address: ${address}\n\nRequest headers\n---------------\n${headers}\n`;
+}
+
+function htmlBody(address, headers) {
+  const debug = headers === null
+    ? ''
+    : `<h2>Request headers</h2>\n    <pre>${escapeHtml(headers)}</pre>`;
+  // Function replacements keep "$" sequences in header values literal.
+  return page.replace('{{IP_ADDRESS}}', () => address).replace('{{DEBUG}}', () => debug);
+}
+
 const server = createServer((request, response) => {
-  if (request.url?.split('?', 1)[0] !== '/') {
-    response.writeHead(404).end('Page not found');
+  const [path, query = ''] = (request.url ?? '').split(/\?(.*)/s);
+  if (path !== '/') {
+    response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Page not found\n');
     return;
   }
 
@@ -36,11 +68,17 @@ const server = createServer((request, response) => {
     return;
   }
 
+  const plain = wantsPlainText(request);
+  const headers = new URLSearchParams(query).has('debug') ? headerLines(request) : null;
+  const body = (plain ? plainBody : htmlBody)(clientAddress(request), headers);
+
   response.writeHead(200, {
     'Cache-Control': 'private, no-store',
-    'Content-Type': 'text/html; charset=utf-8',
+    'Content-Type': `text/${plain ? 'plain' : 'html'}; charset=utf-8`,
+    'Vary': 'User-Agent, Accept',
+    'X-Content-Type-Options': 'nosniff',
   });
-  response.end(request.method === 'HEAD' ? undefined : page.replace('{{IP_ADDRESS}}', clientAddress(request)));
+  response.end(request.method === 'HEAD' ? undefined : body);
 });
 
 server.listen(Number(process.env.PORT ?? 8080), process.env.BIND_HOST ?? '127.0.0.1');

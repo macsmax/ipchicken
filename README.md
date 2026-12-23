@@ -6,6 +6,17 @@ ipchicken shows the IP address seen by the server or its trusted reverse proxy. 
 
 With Node.js 22 or later installed, run `npm start` and open <http://127.0.0.1:8080>. A local visit displays `127.0.0.1`. The app has no package dependencies.
 
+## Use from the command line
+
+`curl` and similar tools get plain ASCII text instead of the web page:
+
+```sh
+curl https://ipchicken.mongardini.it
+curl 'https://ipchicken.mongardini.it/?debug'
+```
+
+Adding `?debug` also prints the request headers the server received, including any added by proxies. It works in the browser too.
+
 ## Deploy on prod4
 
 1. Grant the prod4 GitHub app access to this repository and select it as the source for a new prod4 app.
